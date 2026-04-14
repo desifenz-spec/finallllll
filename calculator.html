@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Price Calculator | Northbest International</title>
+<meta name="description" content="Estimate your garment production costs with full transparency. Indian manufacturing pricing with GST."/>
+<link rel="stylesheet" href="styles.css"/>
+<link rel="stylesheet" href="calculator.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+<!-- Navbar -->
+<nav class="calc-nav">
+  <div class="container calc-nav-inner">
+    <a href="index.html" class="nav-logo"><img src="https://res.cloudinary.com/dbwtl1lrw/image/upload/q_auto,f_auto/v1776102384/NORTHBEST_mqvmdu.png" alt="Northbest International" class="logo-img"/></a>
+    <a href="index.html" class="back-link">&larr; Back to Home</a>
+  </div>
+</nav>
+
+<main class="container calc-main">
+  <header class="calc-header">
+    <h1>Price Calculator</h1>
+    <p>Quickly estimate your garment production costs with full transparency. All prices based on Indian manufacturing standards with GST included.</p>
+  </header>
+
+  <div class="calc-grid">
+    <!-- Left: Config -->
+    <div class="calc-config">
+
+      <!-- Products -->
+      <section class="calc-section">
+        <h3 class="section-title">Choose a Product</h3>
+        <div class="product-grid" id="productGrid"></div>
+      </section>
+      <hr class="calc-divider"/>
+
+      <!-- Specification -->
+      <section class="calc-section">
+        <h2 class="spec-heading">Specification</h2>
+        <div class="spec-grid">
+          <div>
+            <h3 class="section-title">Fit</h3>
+            <div class="chip-wrap" id="fitChips"></div>
+          </div>
+          <div>
+            <h3 class="section-title">Fabric Type</h3>
+            <div class="chip-wrap" id="fabricChips"></div>
+          </div>
+          <div>
+            <h3 class="section-title">Fabric Weight</h3>
+            <div class="chip-wrap" id="weightChips"></div>
+          </div>
+        </div>
+      </section>
+      <hr class="calc-divider"/>
+
+      <!-- Color -->
+      <section class="calc-section">
+        <h3 class="section-title">Fabric Color</h3>
+        <div class="chip-wrap" id="colorChips"></div>
+      </section>
+      <hr class="calc-divider"/>
+
+      <!-- Print -->
+      <section class="calc-section">
+        <h3 class="section-title">Embellishments</h3>
+        <div class="chip-wrap" id="printChips"></div>
+        <div class="setup-info" id="setupInfo" style="display:none"></div>
+      </section>
+      <hr class="calc-divider"/>
+
+      <!-- Labels -->
+      <section class="calc-section">
+        <h3 class="section-title">Custom Labels</h3>
+        <div class="chip-wrap" id="labelChips"></div>
+      </section>
+      <hr class="calc-divider"/>
+
+      <!-- Packaging -->
+      <section class="calc-section">
+        <h3 class="section-title">Packaging</h3>
+        <div class="chip-wrap" id="packagingChips"></div>
+      </section>
+      <hr class="calc-divider"/>
+
+      <!-- Quantity -->
+      <section class="calc-section">
+        <h3 class="section-title">Order Quantity</h3>
+        <div class="qty-controls">
+          <button class="qty-btn" id="qtyMinus">&minus;</button>
+          <input type="number" id="qtyInput" value="300" min="50" max="10000"/>
+          <button class="qty-btn" id="qtyPlus">+</button>
+          <span class="qty-label">pieces</span>
+        </div>
+        <input type="range" id="qtySlider" min="50" max="5000" step="50" value="300" class="qty-slider"/>
+        <div class="qty-marks"><span>50</span><span>1,000</span><span>2,500</span><span>5,000</span></div>
+      </section>
+    </div>
+
+    <!-- Right: Summary -->
+    <aside class="calc-summary-wrap">
+      <div class="calc-summary" id="summary">
+        <div class="summary-header">📦 <strong>Price Summary</strong></div>
+        <div class="summary-rows" id="summaryRows"></div>
+        <hr class="calc-divider"/>
+        <div class="summary-rows" id="costRows"></div>
+        <hr class="calc-divider"/>
+        <div class="summary-total">
+          <span>Total*</span>
+          <span class="total-price" id="totalPrice">₹0</span>
+        </div>
+        <p class="summary-disclaimer">* Estimates only. Shipping not included. GST @5% per Indian textile standards.</p>
+        <div class="summary-actions">
+          <a href="index.html#contact" class="btn btn-primary btn-full">Get Your Quote</a>
+          <a href="https://wa.me/919876543210?text=Hi%2C%20I%20need%20a%20quote" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-full">WhatsApp Us</a>
+        </div>
+      </div>
+      <div class="pricing-notes">
+        <strong>ℹ Pricing Notes</strong>
+        <ul>
+          <li>MOQ: 50 pieces per style/color</li>
+          <li>Prices are ex-factory (Tirupur/Delhi NCR)</li>
+          <li>Sample charge: ₹500–₹2,000 (adjustable against order)</li>
+          <li>Payment: 50% advance, 50% before dispatch</li>
+          <li>Fabric rates based on current Indian market rates</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<script src="calculator.js"></script>
+</body>
+</html>
